@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeQuiz — Tantangan Pengembang Web</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== BACKGROUND EFFECTS ========== -->
+  <div class="bg-effects">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <canvas id="particles-canvas"></canvas>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- ========== AUDIO CONTROL ========== -->
+  <div class="audio-control" id="audioControl">
+    <button class="audio-btn" id="audioToggle" title="Nyalakan/Matikan Suara">
+      <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.4" class="volume-slider" />
+  </div>
+
+  <!-- ========== SCREEN: LANDING ========== -->
+  <div class="screen active" id="screenLanding">
+    <div class="landing-layout">
+
+      <!-- Fake VS Code Sidebar -->
+      <aside class="vscode-sidebar">
+        <div class="sidebar-icon active" title="Penjelajah">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <div class="sidebar-icon" title="Cari">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <div class="sidebar-icon" title="Kontrol Sumber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" y1="9" x2="6" y2="21"></line></svg>
+        </div>
+        <div class="sidebar-icon" title="Ekstensi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="9" height="9" rx="1"></rect><rect x="13" y="2" width="9" height="9" rx="1"></rect><rect x="2" y="13" width="9" height="9" rx="1"></rect><rect x="13" y="13" width="9" height="9" rx="1"></rect></svg>
+        </div>
+        <div class="sidebar-icon" title="Terminal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        </div>
+      </aside>
+
+      <!-- Main Landing Content -->
+      <main class="landing-main">
+        <!-- Fake terminal at top -->
+        <div class="fake-terminal">
+          <div class="terminal-header">
+            <span class="t-dot red"></span>
+            <span class="t-dot yellow"></span>
+            <span class="t-dot green"></span>
+            <span class="t-title">terminal — bash</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-line"><span class="t-prompt">user@codequiz:~$</span> <span class="t-cmd typing-text" id="terminalTyping"></span><span class="t-cursor">|</span></div>
+            <div class="terminal-output" id="terminalOutput"></div>
+          </div>
+        </div>
+
+        <!-- Hero Card -->
+        <div class="hero-card glass-card">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Tantangan Pengembang Web v2.0</span>
+          </div>
+
+          <div class="hero-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="4" y="4" width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+                <path d="M16 30L22 24L16 18" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M26 30H32" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48">
+                    <stop offset="0%" stop-color="#3B82F6"/>
+                    <stop offset="100%" stop-color="#8B5CF6"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <h1 class="logo-title">Code<span>Quiz</span></h1>
+              <p class="logo-sub">// Tantangan Pengembang Web</p>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">20</span>
+              <span class="stat-label">Soal</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num">30</span>
+              <span class="stat-label">Menit</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num">3</span>
+              <span class="stat-label">Topik</span>
+            </div>
+          </div>
+
+          <div class="topic-badges">
+            <span class="topic-badge html">HTML5</span>
+            <span class="topic-badge css">CSS3</span>
+            <span class="topic-badge php">PHP</span>
+          </div>
+
+          <div class="name-input-group">
+            <label class="input-label" for="playerName">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              Masukkan Namamu
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="playerName" class="name-input" placeholder="cth. Budi Programmer" maxlength="30" autocomplete="off" />
+              <div class="input-glow"></div>
+            </div>
+            <p class="input-error" id="nameError">Harap masukkan namamu untuk melanjutkan.</p>
+          </div>
+
+          <button class="btn-start" id="btnStart">
+            <span class="btn-text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Mulai Tantangan
+            </span>
+            <div class="btn-shine"></div>
+          </button>
+
+          <p class="hint-text">// Jawab semua 20 soal sebelum waktu habis</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN: QUIZ ========== -->
+  <div class="screen" id="screenQuiz">
+    <div class="quiz-layout">
+
+      <!-- Fake VS Code Sidebar -->
+      <aside class="vscode-sidebar">
+        <div class="sidebar-icon active" title="Soal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
+        <div class="sidebar-icon" title="Progres">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+      </aside>
+
+      <!-- Quiz Main -->
+      <div class="quiz-main">
+
+        <!-- Header -->
+        <header class="quiz-header">
+          <div class="quiz-header-left">
+            <div class="quiz-logo-mini">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+              CodeQuiz
+            </div>
+            <div class="player-info">
+              <span id="quizPlayerName">Pemain</span>
+            </div>
+          </div>
+          <div class="quiz-header-center">
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-inner" id="progressBar"></div>
+              <span class="progress-text" id="progressText">1 / 20</span>
+            </div>
+          </div>
+          <div class="quiz-header-right">
+            <div class="timer-wrap" id="timerWrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span id="timerDisplay">30:00</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Question Navigator -->
+        <div class="q-navigator-wrap">
+          <div class="q-navigator" id="qNavigator"></div>
+        </div>
+
+        <!-- Question Card Area -->
+        <div class="question-area">
+          <div class="question-card glass-card" id="questionCard">
+
+            <!-- Question Meta -->
+            <div class="q-meta">
+              <span class="q-number" id="qNumber">01</span>
+              <div class="q-tags">
+                <span class="q-category" id="qCategory">HTML</span>
+                <span class="q-difficulty" id="qDifficulty">Dasar</span>
+              </div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="q-text" id="qText"></div>
+
+            <!-- Options -->
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <!-- Navigation Buttons -->
+            <div class="q-nav-buttons">
+              <button class="btn-nav btn-prev" id="btnPrev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                Sebelumnya
+              </button>
+              <button class="btn-nav btn-submit" id="btnSubmit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Selesai &amp; Kumpulkan
+              </button>
+              <button class="btn-nav btn-next" id="btnNext">
+                Berikutnya
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN: RESULT ========== -->
+  <div class="screen" id="screenResult">
+    <div class="result-layout">
+      <aside class="vscode-sidebar">
+        <div class="sidebar-icon active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+      </aside>
+
+      <main class="result-main">
+
+        <!-- Confetti canvas -->
+        <canvas id="confettiCanvas"></canvas>
+
+        <div class="result-card glass-card">
+          <!-- Header -->
+          <div class="result-header">
+            <div class="result-icon" id="resultIcon">🎯</div>
+            <h2 class="result-title" id="resultTitle">Quiz Selesai!</h2>
+            <p class="result-subtitle" id="resultSubtitle">Kerja Bagus 🔥</p>
+          </div>
+
+          <!-- Score Circle -->
+          <div class="score-circle-wrap">
+            <svg class="score-ring" viewBox="0 0 160 160">
+              <circle class="ring-bg" cx="80" cy="80" r="65" />
+              <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="65"
+                stroke-dasharray="408.41"
+                stroke-dashoffset="408.41" />
+            </svg>
+            <div class="score-inner">
+              <span class="score-pct" id="scorePct">0%</span>
+              <span class="score-label">Nilai</span>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="result-stats">
+            <div class="res-stat correct">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="res-num" id="resCorrect">0</span>
+              <span class="res-lbl">Benar</span>
+            </div>
+            <div class="res-stat wrong">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <span class="res-num" id="resWrong">0</span>
+              <span class="res-lbl">Salah</span>
+            </div>
+            <div class="res-stat skipped">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span class="res-num" id="resSkipped">0</span>
+              <span class="res-lbl">Dilewati</span>
+            </div>
+          </div>
+
+          <!-- Wrong Questions -->
+          <div class="wrong-questions" id="wrongQuestions" style="display:none">
+            <h3 class="wq-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              Soal yang Perlu Ditinjau
+            </h3>
+            <div class="wq-list" id="wqList"></div>
+          </div>
+
+          <!-- Actions -->
+          <div class="result-actions">
+            <button class="btn-restart" id="btnRestart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-4.65"></path></svg>
+              Coba Lagi
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========== SUBMIT CONFIRMATION MODAL ========== -->
+  <div class="modal-overlay" id="submitModal">
+    <div class="modal-card glass-card">
+      <div class="modal-icon">⚡</div>
+      <h3 class="modal-title">Kumpulkan Quiz?</h3>
+      <p class="modal-text" id="modalText">Apakah kamu yakin ingin mengumpulkan?</p>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" id="modalCancel">Batal</button>
+        <button class="btn-modal-confirm" id="modalConfirm">Kumpulkan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
